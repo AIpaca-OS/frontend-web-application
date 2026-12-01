@@ -638,6 +638,8 @@
                                           "title":  "My subscription",
                                           "subtitle":  "Check and manage your Rumbo subscription.",
                                           "viewPlans":  "View plans",
+                                          "history": "Subscription history",
+                                          "historyDescription": "Review your cancelled and expired subscriptions.",
                                           "currentPlan":  "Current plan",
                                           "startDate":  "Start date",
                                           "amount":  "Reference price",

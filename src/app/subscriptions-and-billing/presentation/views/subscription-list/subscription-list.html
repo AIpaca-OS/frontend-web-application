@@ -37,7 +37,7 @@
     <div class="subscriptions-grid">
 
       @for (
-        subscription of store.subscriptions();
+        subscription of store.currentSubscriptions();
         track subscription.id
         ) {
 
@@ -120,6 +120,53 @@
     </div>
 
   }
+  @if (!store.loading() && store.subscriptionHistory().length > 0) {
+
+    <details class="subscription-history">
+
+      <summary class="history-summary">
+        <span>{{ 'billing.subscriptions.history' | translate }}</span>
+
+        <span class="history-count">
+          {{ store.subscriptionHistory().length }}
+        </span>
+      </summary>
+
+      <p class="history-description">
+        {{ 'billing.subscriptions.historyDescription' | translate }}
+      </p>
+
+      <ul class="history-list">
+
+        @for (subscription of store.subscriptionHistory(); track subscription.id) {
+
+          <li class="history-row">
+
+            <div class="history-information">
+
+              <strong>{{ getPlanName(subscription.planId) }}</strong>
+
+              <span>
+                {{ 'billing.subscriptions.startDate' | translate }}:
+                {{ subscription.startDate }}
+              </span>
+
+            </div>
+
+            <span class="status-badge">
+              {{ 'billing.status.' + subscription.status | translate }}
+            </span>
+
+          </li>
+
+        }
+
+      </ul>
+
+    </details>
+
+  }
+
   @if (showCancelConfirmation) {
 
     <div class="confirmation-backdrop">

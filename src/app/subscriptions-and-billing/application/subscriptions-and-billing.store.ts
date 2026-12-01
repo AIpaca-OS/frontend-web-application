@@ -34,6 +34,32 @@ export class SubscriptionsAndBillingStore {
    */
   readonly subscriptions = this.subscriptionsSignal.asReadonly();
 
+  /**
+   * Subscriptions that have not reached a terminal status.
+   */
+  readonly currentSubscriptions = computed(() =>
+    this.subscriptions()
+      .filter(subscription =>
+        ['ACTIVE', 'SUSPENDED', 'PENDING'].includes(subscription.status)
+      )
+      .sort((a, b) =>
+        b.startDate.localeCompare(a.startDate) || b.id - a.id
+      )
+  );
+
+  /**
+   * Read-only history of cancelled and expired subscriptions.
+   */
+  readonly subscriptionHistory = computed(() =>
+    this.subscriptions()
+      .filter(subscription =>
+        ['CANCELLED', 'EXPIRED'].includes(subscription.status)
+      )
+      .sort((a, b) =>
+        b.startDate.localeCompare(a.startDate) || b.id - a.id
+      )
+  );
+
   private readonly loadingSignal = signal<boolean>(false);
   private readonly plansLoadingSignal = signal<boolean>(false);
 

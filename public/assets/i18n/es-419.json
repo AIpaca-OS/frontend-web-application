@@ -638,6 +638,8 @@
                                           "title":  "Mi suscripción",
                                           "subtitle":  "Consulta y administra la información de tu suscripción en Rumbo.",
                                           "viewPlans":  "Ver planes",
+                                          "history": "Historial de suscripciones",
+                                          "historyDescription": "Consulta tus suscripciones canceladas y vencidas.",
                                           "currentPlan":  "Plan actual",
                                           "startDate":  "Fecha de inicio",
                                           "amount":  "Precio de referencia",
