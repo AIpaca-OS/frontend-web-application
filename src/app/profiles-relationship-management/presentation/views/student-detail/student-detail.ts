@@ -27,7 +27,7 @@ import {
 } from '../../../domain/model/data-deletion-request.entity';
 import { StudentEnrollmentsComponent } from '../student-enrollments/student-enrollments';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { DemoRoleSession } from '../../../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../../../iam/application/iam.store';
 
 /**
  * Displays a student's profile, authorized tutors,
@@ -60,7 +60,7 @@ export class StudentDetail {
     inject(TranslateService);
 
   private readonly session =
-    inject(DemoRoleSession);
+    inject(IamStore);
 
   readonly studentId =
     Number(

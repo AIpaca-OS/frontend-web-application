@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, forkJoin, map, of, switchMap, throwError } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { DemoRoleSession } from '../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../iam/application/iam.store';
 import { Route } from '../domain/model/route.entity';
 import { RouteSchedule } from '../domain/model/route-schedule.entity';
 import { Trip } from '../domain/model/trip.entity';
@@ -16,7 +16,7 @@ import { AssignStudentResource } from './routes-response';
 @Injectable({ providedIn: 'root' })
 export class RouteTripApi extends BaseApi {
   private readonly http = inject(HttpClient);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
   private readonly routesEndpoint = new RoutesApiEndpoint(this.http);
   private readonly tripsEndpoint = new TripsApiEndpoint(this.http);
 

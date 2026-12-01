@@ -61,8 +61,9 @@
                     </mat-option>
                   }
                 </mat-select>
-                <mat-hint>{{ (routeStatus === 'PUBLISHED'
-                  ? 'routes.form.publishedVehicleLocked' : 'routes.form.vehicleIdHint') | translate }}</mat-hint>
+                @if (routeStatus === 'PUBLISHED') {
+  <mat-hint>{{ 'routes.form.publishedVehicleLocked' | translate }}</mat-hint>
+}
               </mat-form-field>
               @if (vehicleStore.loading()) {
                 <p class="span-two" role="status">{{ 'routes.form.vehicleLoading' | translate }}</p>
@@ -73,11 +74,7 @@
               @if (!vehicleStore.loading() && !vehicleStore.error() && vehicleStore.vehicles().length === 0) {
                 <p class="span-two" role="status">{{ 'routes.form.vehicleEmpty' | translate }}</p>
               }
-              <div class="inline-tip span-two">
-                <mat-icon>directions_bus</mat-icon>
-                <span>{{ 'routes.form.vehicleRegistryNotice' | translate }}</span>
-                <a routerLink="/driver/vehicles">{{ 'routes.form.openVehicles' | translate }}</a>
-              </div>
+
               <mat-form-field appearance="outline">
                 <mat-label>{{ 'routes.form.departureLabel' | translate }}</mat-label>
                 <input matInput type="time" formControlName="departureTime" />

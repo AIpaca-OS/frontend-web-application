@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitcher } from '../../components/language-switcher/language-switcher';
-import { DemoRoleSession } from '../../../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../../../iam/application/iam.store';
 
 @Component({
   selector: 'app-tutor-settings',
@@ -16,7 +16,7 @@ import { DemoRoleSession } from '../../../../identity-and-access-management/appl
 
       <section class="panel">
         <h2>{{ 'workspace.tutorAccount' | translate }}</h2>
-        <p>{{ 'workspace.identityPending' | translate }}</p>
+        <p>{{ session.currentUsername() }}</p>
         <nav class="links" [attr.aria-label]="'workspace.tutorAccount' | translate">
           <a routerLink="/tutor/students">{{ 'workspace.viewStudents' | translate }}</a>
           <a routerLink="/tutor/current-trip">{{ 'workspace.currentTripTitle' | translate }}</a>
@@ -56,7 +56,7 @@ import { DemoRoleSession } from '../../../../identity-and-access-management/appl
   styleUrl: './role-settings.css',
 })
 export class TutorSettings {
-  private readonly session = inject(DemoRoleSession);
+  readonly session = inject(IamStore);
   private readonly router = inject(Router);
 
   logout(): void {

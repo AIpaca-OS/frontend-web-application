@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { DemoRoleSession } from '../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../iam/application/iam.store';
 import { Plan } from '../domain/model/plan.entity';
 import { Subscription } from '../domain/model/subscription.entity';
 import { PlansApiEndpoint } from './plans-api-endpoint';
@@ -14,7 +14,7 @@ import { SubscriptionsApiEndpoint } from './subscriptions-api-endpoint';
 @Injectable({ providedIn: 'root' })
 export class SubscriptionsAndBillingApi extends BaseApi {
   private readonly http = inject(HttpClient);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
   private readonly plansEndpoint = new PlansApiEndpoint(this.http);
   private readonly subscriptionsEndpoint = new SubscriptionsApiEndpoint(this.http);
 

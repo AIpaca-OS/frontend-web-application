@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitcher } from '../../components/language-switcher/language-switcher';
-import { DemoRoleSession } from '../../../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../../../iam/application/iam.store';
 
 @Component({
   selector: 'app-driver-settings',
@@ -16,7 +16,7 @@ import { DemoRoleSession } from '../../../../identity-and-access-management/appl
 
       <section class="panel">
         <h2>{{ 'workspace.driverAccount' | translate }}</h2>
-        <p>{{ 'workspace.identityPending' | translate }}</p>
+        <p>{{ session.currentUsername() }}</p>
       </section>
 
       <section class="panel">
@@ -61,7 +61,7 @@ import { DemoRoleSession } from '../../../../identity-and-access-management/appl
   styleUrl: './role-settings.css',
 })
 export class DriverSettings {
-  private readonly session = inject(DemoRoleSession);
+  readonly session = inject(IamStore);
   private readonly router = inject(Router);
 
   logout(): void {

@@ -4,7 +4,7 @@
  */
 export const environment = {
   production: false,
-  platformProviderApiBaseUrl: 'https://web-services-gjgh.onrender.com/api/v1',
+  platformProviderApiBaseUrl: 'http://localhost:8092/api/v1',
   platformProviderProfilesEndpointPath: '/profiles',
   platformProviderStudentsEndpointPath: '/students',
   platformProviderServiceEnrollmentsEndpointPath: '/service-enrollments',

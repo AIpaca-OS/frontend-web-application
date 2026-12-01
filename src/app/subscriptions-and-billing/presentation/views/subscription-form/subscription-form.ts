@@ -8,7 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { DemoRoleSession } from '../../../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../../../iam/application/iam.store';
 import { Subscription } from '../../../domain/model/subscription.entity';
 import { SubscriptionsAndBillingStore } from '../../../application/subscriptions-and-billing.store';
 
@@ -20,7 +20,7 @@ import { SubscriptionsAndBillingStore } from '../../../application/subscriptions
 })
 export class SubscriptionForm {
   readonly store = inject(SubscriptionsAndBillingStore);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
 
   private readonly fb = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);

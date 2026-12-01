@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, forkJoin, map, of, switchMap, throwError } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { DemoRoleSession } from '../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../iam/application/iam.store';
 import { Student } from '../domain/model/student.entity';
 import { Tutor } from '../domain/model/tutor.entity';
 import { Driver } from '../domain/model/driver.entity';
@@ -25,7 +25,7 @@ import { ServiceEnrollmentsApiEndpoint } from './service-enrollments-api-endpoin
 @Injectable({ providedIn: 'root' })
 export class ProfilesRelationshipApi extends BaseApi {
   private readonly http = inject(HttpClient);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
   private readonly studentsEndpoint = new StudentsApiEndpoint(this.http);
   private readonly profilesEndpoint = new ProfilesApiEndpoint(this.http);
   private readonly relationshipsEndpoint = new TutorStudentRelationshipsApiEndpoint(this.http);

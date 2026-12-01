@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { DemoRoleSession } from '../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../iam/application/iam.store';
 import { VehiclesApiEndpoint } from './vehicles-api-endpoint';
 import { Vehicle } from '../domain/model/vehicle.entity';
 
@@ -12,7 +12,7 @@ import { Vehicle } from '../domain/model/vehicle.entity';
 @Injectable({ providedIn: 'root' })
 export class VehiclesApi extends BaseApi {
   private readonly http = inject(HttpClient);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
   private readonly vehiclesEndpoint = new VehiclesApiEndpoint(this.http);
 
   /**

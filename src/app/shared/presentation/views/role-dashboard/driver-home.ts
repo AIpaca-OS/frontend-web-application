@@ -42,7 +42,7 @@ import { RouteTripStore } from '../../../../route-trip-planning/application/rout
         </div>
         @if (store.routes().length > 0) {
           <ul class="route-summary">
-            @for (route of store.routes().slice(0, 3); track route.id) {
+            @for (route of store.routes(); track route.id) {
               <li>
                 <div>
                   <strong>{{ route.name }}</strong>

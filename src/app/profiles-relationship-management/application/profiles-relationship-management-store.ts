@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, firstValueFrom, forkJoin, map, of } from 'rxjs';
 
 import { ProfilesRelationshipApi } from '../infrastructure/profiles-relationship-management-api';
-import { DemoRoleSession } from '../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../iam/application/iam.store';
 import { toErrorMessageKey } from '../../shared/infrastructure/api-error';
 
 import { Student } from '../domain/model/student.entity';
@@ -25,7 +25,7 @@ import { ServiceEnrollment } from '../domain/model/service-enrollment.entity';
 })
 export class ProfilesRelationshipStore {
   private readonly profilesRelationshipApi = inject(ProfilesRelationshipApi);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
   private readonly destroyRef = inject(DestroyRef);
 
   // Students

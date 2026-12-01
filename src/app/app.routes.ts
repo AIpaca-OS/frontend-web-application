@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { previewRoleGuard } from './identity-and-access-management/application/demo-role-session.service';
+import { iamGuard, guestGuard } from './iam/infrastructure/iam.guard';
 
 const pageNotFound=()=>import('./shared/presentation/views/page-not-found/page-not-found').then(m=>m.PageNotFound);
 const notificationRoutes=()=>import('./alerting/presentation/views/alerting.routes').then(m=>m.alertingRoutes);
@@ -9,7 +9,7 @@ const profilesRoutes=()=>import('./profiles-relationship-management/presentation
 const driverEnrollments=()=>import('./profiles-relationship-management/presentation/views/driver-enrollments/driver-enrollments').then(m=>m.DriverEnrollmentsComponent);
 const subscriptionsRoutes=()=>import('./subscriptions-and-billing/presentation/subscriptions-and-billing.routes').then(m=>m.subscriptionsAndBillingRoutes);
 const termsPage=()=>import('./shared/presentation/views/legal/terms').then(m=>m.TermsPage);
-const loginPage = () => import('./identity-and-access-management/presentation/views/login/login').then((m) => m.Login);
+const loginPage = () => import('./iam/presentation/views/login/login').then((m) => m.Login);
 const privacyPage = () => import('./shared/presentation/views/legal/privacy').then((m) => m.PrivacyPage);
 const tutorLayout = () => import('./shared/presentation/components/tutor-layout/tutor-layout').then((m) => m.TutorLayout);
 const driverLayout = () => import('./shared/presentation/components/driver-layout/driver-layout').then((m) => m.DriverLayout);
@@ -26,7 +26,7 @@ const baseTitle='Rumbo';
 export const routes: Routes = [
   {
     path: 'tutor',
-    canActivate: [previewRoleGuard('tutor')],
+    canActivate: [iamGuard('tutor')],
     loadComponent: tutorLayout,
     children: [
       { path: 'home', loadComponent: tutorHome, title: `${baseTitle} - Home` },
@@ -47,7 +47,7 @@ export const routes: Routes = [
   },
   {
     path: 'driver',
-    canActivate: [previewRoleGuard('driver')],
+    canActivate: [iamGuard('driver')],
     loadComponent: driverLayout,
     children: [
       { path: 'home', loadComponent: driverHome, title: `${baseTitle} - Home` },
@@ -75,7 +75,7 @@ export const routes: Routes = [
 
   { path: 'terms', loadComponent: termsPage, title: `${baseTitle} - Terms` },
   { path: 'privacy', loadComponent: privacyPage, title: `${baseTitle} - Privacy` },
-  { path: 'login', loadComponent: loginPage, title: `${baseTitle} - Login` },
+  { path: 'login', canActivate: [guestGuard], loadComponent: loginPage, title: `${baseTitle} - Login` },
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: '**', loadComponent: pageNotFound, title: `${baseTitle} - Page Not Found` },
 ];

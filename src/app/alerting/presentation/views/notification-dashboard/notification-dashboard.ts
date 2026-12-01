@@ -1,4 +1,4 @@
-import { Component, inject, Signal } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { DriverDemoNotices } from './driver-demo-notices';
 import { TutorJourneyNotifications } from './tutor-journey-notifications';
@@ -37,7 +37,18 @@ export class NotificationDashboard {
   readonly showDriverDemo = () => this.router.url.startsWith('/driver/');
   /** Tutors see the student-journey timeline instead of the operational dashboard. */
   readonly showTutorJourneys = () => this.router.url.startsWith('/tutor/');
-  protected readonly notifications: Signal<Notification[]> = this.alertingStore.notifications;
+  protected readonly notifications: Signal<Notification[]> = computed(() => {
+    const notifications = this.alertingStore.notifications();
+    const settings = this.alertingStore.settings();
+
+    if (!settings || settings.nonCriticalEnabled) {
+      return notifications;
+    }
+
+    return notifications.filter(
+      notification => notification.priority.toLowerCase() === 'critical'
+    );
+  });
 
   refreshNotifications(): void {
     this.alertingStore.refreshNotifications();

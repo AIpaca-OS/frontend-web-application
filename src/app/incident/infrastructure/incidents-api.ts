@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { DemoRoleSession } from '../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../iam/application/iam.store';
 import { Incident } from '../domain/model/incident.entity';
 import { Delay } from '../domain/model/delay.entity';
 import { IncidentsApiEndpoint } from './incidents-api-endpoint';
@@ -14,7 +14,7 @@ import { DelaysApiEndpoint } from './delays-api-endpoint';
 @Injectable({ providedIn: 'root' })
 export class IncidentsApi extends BaseApi {
   private readonly http = inject(HttpClient);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
   private readonly incidentsEndpoint = new IncidentsApiEndpoint(this.http);
   private readonly delaysEndpoint = new DelaysApiEndpoint(this.http);
 

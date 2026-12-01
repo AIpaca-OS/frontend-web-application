@@ -75,6 +75,10 @@ const JOURNEY_EVENTS = [
 export class TutorJourneyNotifications {
   readonly store = inject(AlertingStore);
 
+  constructor() {
+    this.store.refreshNotifications();
+  }
+
   /**
    * Builds the i18n key that labels the notification.
    * @param notification - Notification to label.

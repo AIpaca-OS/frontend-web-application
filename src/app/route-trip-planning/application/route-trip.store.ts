@@ -5,7 +5,7 @@ import { Route } from '../domain/model/route.entity';
 import { RouteStop } from '../domain/model/route-stop.entity';
 import { Trip } from '../domain/model/trip.entity';
 import { RouteTripApi } from '../infrastructure/route-trip-api';
-import { DemoRoleSession } from '../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../iam/application/iam.store';
 import { toErrorMessageKey } from '../../shared/infrastructure/api-error';
 
 /**
@@ -17,7 +17,7 @@ import { toErrorMessageKey } from '../../shared/infrastructure/api-error';
 @Injectable({ providedIn: 'root' })
 export class RouteTripStore {
   private readonly routeTripApi = inject(RouteTripApi);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly routesSignal = signal<Route[]>([]);

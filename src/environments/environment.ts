@@ -4,7 +4,7 @@
  */
 export const environment = {
   production: true,
-  platformProviderApiBaseUrl: 'https://web-services-gjgh.onrender.com/api/v1',
+  platformProviderApiBaseUrl: 'https://rumbo-backend-u84e.onrender.com/api/v1',
   platformProviderProfilesEndpointPath: '/profiles',
   platformProviderStudentsEndpointPath: '/students',
   platformProviderServiceEnrollmentsEndpointPath: '/service-enrollments',

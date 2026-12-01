@@ -1,12 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
 import { NotificationsApiEndpoint } from './notifications-api-endpoint';
 import { SettingsApiEndpoint } from './settings-api-endpoint';
 import { Notification } from '../domain/model/notification.entity';
 import { Settings } from '../domain/model/settings.entity';
-import { DemoRoleSession } from '../../identity-and-access-management/application/demo-role-session.service';
+import { IamStore } from '../../iam/application/iam.store';
 
 /**
  * Infrastructure facade for the Alerting & Notifications bounded context.
@@ -14,7 +14,7 @@ import { DemoRoleSession } from '../../identity-and-access-management/applicatio
 @Injectable({ providedIn: 'root' })
 export class AlertingApi extends BaseApi {
   private readonly http = inject(HttpClient);
-  private readonly session = inject(DemoRoleSession);
+  private readonly session = inject(IamStore);
   private readonly notificationsEndpoint = new NotificationsApiEndpoint(this.http);
   private readonly settingsEndpoint = new SettingsApiEndpoint();
 
@@ -26,7 +26,7 @@ export class AlertingApi extends BaseApi {
     const profileId = this.session.profileId();
     return profileId
       ? this.notificationsEndpoint.getByRecipient(profileId)
-      : this.notificationsEndpoint.getAll();
+      : throwError(() => new Error('errors.loadNotifications'));
   };
 
   /**
